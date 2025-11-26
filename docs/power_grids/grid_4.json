@@ -1,0 +1,24 @@
+{
+    "description": "",
+    "electrical-policy": {
+        "type": "max-green"
+    },
+    "electrical-systems": [
+        {
+            "type": "solar-panel",
+            "area": 2.2,
+            "instances": 20
+        },
+        {
+            "type": "battery",
+            "power-output": 2000.0,
+            "power-destination": "GREEN_LINE", 
+            "instances": 2
+        },
+        {
+            "type": "thermal-plant",
+            "power-output": 4000.0,
+            "instances": 1
+        }
+    ]
+}

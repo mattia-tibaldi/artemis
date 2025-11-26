@@ -1,0 +1,122 @@
+{
+    "description": "",
+    "electrical-policy": {
+        "type": "cost-aware",
+        "rule-per-hour": [
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 0.0,
+                "green-percentage": 0.1
+            },
+            {
+                "fossil-percentage": 0.0,
+                "green-percentage": 1.0
+            },
+            {
+                "fossil-percentage": 0.0,
+                "green-percentage": 1.0
+            },
+            {
+                "fossil-percentage": 0.0,
+                "green-percentage": 1.0
+            },
+            {
+                "fossil-percentage": 0.5,
+                "green-percentage": 0.5
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            },
+            {
+                "fossil-percentage": 1.0,
+                "green-percentage": 0.0
+            }
+        ]
+    },
+    "electrical-systems": [
+        {
+            "type": "solar-panel",
+            "area": 2.2,
+            "instances": 20
+        },
+        {
+            "type": "battery",
+            "power-output": 2000.0,
+            "power-destination": "GREEN_LINE", 
+            "instances": 2
+        },
+        {
+            "type": "thermal-plant",
+            "power-output": 4000.0,
+            "instances": 1
+        }
+    ]
+}

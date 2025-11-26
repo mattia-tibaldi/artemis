@@ -1,0 +1,14 @@
+target/
+output/
+venv/
+docs/sota/
+
+dependency-reduced-pom.xml
+.flattened-pom.xml
+Teste.java
+Test.java
+.DS_Store
+*.jar
+*.~lock*
+~$*
+*.pdf
