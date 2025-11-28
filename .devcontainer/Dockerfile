@@ -54,6 +54,9 @@ RUN cd /tmp/python/Python-3.10.0 && \
     make install && \
     ln -s /usr/local/bin/python3.10 /usr/bin/python
 
+# Install useful Python libraries 
+RUN python -m pip install pandas matplotlib tabulate
+
 # Clean docker
 RUN rm -Rf \
     /tmp/python \

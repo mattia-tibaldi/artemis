@@ -29,7 +29,7 @@ def run_simulation(options, traces: list[str], test_name) -> None:
     arg_limit = options.arg_limit if options.arg_limit else 60 * 60 * 24
 
     if options.do_all:
-        dates = ['17-02-2018', '03-09-2018']
+        dates = ['17-02-2018', '04-07-2018']
         grids = [os.path.join(POWER_GRIDS, f) for f in os.listdir(POWER_GRIDS) if os.path.isfile(os.path.join(POWER_GRIDS, f))]
 
         failed_tests = []
@@ -37,7 +37,7 @@ def run_simulation(options, traces: list[str], test_name) -> None:
         for work in traces:
             for grid in grids:
                 for date in dates:
-                    command_line = 'java -cp target/amethyst-8.5.5-with-dependencies.jar org.amethyst.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
+                    command_line = 'java -cp target/artemis-8.5.5-with-dependencies.jar org.artemis.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
                         test_name, work, grid, date, arg_limit, out_dir
                     )
                     print(command_line)
@@ -55,7 +55,7 @@ def run_simulation(options, traces: list[str], test_name) -> None:
 
     else:
         if traces[0] and options.arg_grid_conf and options.arg_date:
-            command_line = 'java -cp target/amethyst-8.5.5-with-dependencies.jar org.amethyst.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
+            command_line = 'java -cp target/artemis-8.5.5-with-dependencies.jar org.artemis.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
                 test_name, traces[0], options.arg_grid_conf, options.arg_date, arg_limit, out_dir
             )
             rc = os.system(command_line)
@@ -70,6 +70,7 @@ def run_simulation(options, traces: list[str], test_name) -> None:
 def analyze(options) -> None:
     if options.arg_results:
         pass
+        # TODO
     else:
         if options.arg_summary_file:
             file = options.arg_summary_file
@@ -130,11 +131,6 @@ def analyze_cloudlets(clFile: str, date: str):
     totExecutionTime = 0
     for index, row in df.iterrows():
         totExecutionTime += row['FinishTime'] - row['StartTime']
-
-    #df['StartTime'] = pd.to_datetime(df['StartTime'], unit='s', origin=date)
-    #df['FinishTime'] = pd.to_datetime(df['FinishTime'], unit='s', origin=date)
-    #fig = px.timeline(df, x_start='StartTime', x_end='FinishTime', y='Cloudlet', height=1600)
-    #fig.show()
 
     return totExecutionTime / cloudlets
 
@@ -315,7 +311,7 @@ def analyze_power(clPower: str, date: str, fig, ax):
 def parse_arguments(args_line: list[str]) -> argparse.Namespace:
     '''Parse the program command line'''
 
-    parser = argparse.ArgumentParser(description='Amethyst test suite')
+    parser = argparse.ArgumentParser(description='Artemis test suite')
 
     subparser = parser.add_subparsers(required=True)
 
@@ -371,13 +367,6 @@ def parse_arguments(args_line: list[str]) -> argparse.Namespace:
 
 def main() -> None:
     '''Entry point of the program'''
-
-    #df = pd.read_csv('docs/datasets/weather/2018.csv', skiprows=[1])
-    #df['Time'] = df['Month'] * 31 * 24 + df['Day'] * 24 + df['Hour']
-    #fig = px.line(df, x = 'Time', y = ['GHI'])
-    #fig.show()
-    #fig = px.line(df, x = 'Time', y = ['Wind Speed'])
-    #fig.show()
 
     options = parse_arguments(sys.argv[1:])
     try:

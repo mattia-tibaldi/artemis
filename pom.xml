@@ -2,17 +2,17 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.amethyst</groupId>
-    <artifactId>amethyst</artifactId>
+    <groupId>org.artemis</groupId>
+    <artifactId>artemis</artifactId>
     <!--
     The module version defines the version of CloudSim Plus to be used.
     This way, it cannot be a version number which doesn't exist for CloudSim Plus.
     -->
     <version>8.5.5</version>
 
-    <name>Amethyst</name>
+    <name>Artemis</name>
     <description>
-        Adaptive coMputing for rEducing carbon fooTprint of Heterogeneous sYSTems
+        Artemis: Co-Simulation of Power Microgrids and Energy-Aware Cloud Data Centers
     </description>
 
     <inceptionYear>2025</inceptionYear>
@@ -34,13 +34,13 @@
     </developers>
 
     <scm>
-        <connection>scm:git:git@github.com:mattia-tibaldi/amethyst.git</connection>
-        <developerConnection>scm:git:git@github.com:mattia-tibaldi/amethyst.git</developerConnection>
-        <url>git@github.com:mattia-tibaldi/amethyst.git</url>
+        <connection>scm:git:git@github.com:mattia-tibaldi/artemis.git</connection>
+        <developerConnection>scm:git:git@github.com:mattia-tibaldi/artemis.git</developerConnection>
+        <url>git@github.com:mattia-tibaldi/artemis.git</url>
     </scm>
 
     <issueManagement>
-        <url>https://github.com/mattia-tibaldi/amethyst/issues</url>
+        <url>https://github.com/mattia-tibaldi/artemis/issues</url>
         <system>GitHub Issues</system>
     </issueManagement>
 
