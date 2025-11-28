@@ -40,7 +40,7 @@ To build Artemis:
   mvn clean install
   ```
 
-To use the python scripts for testing the installation and reproducing the paper case studies:
+To use the python scripts for conducting experiments on the case studies proposed in the paper:
 
   ```
   python -m pip install pandas matplotlib tabulate
@@ -73,19 +73,17 @@ Now, you can modify the source code and recompile it with:
 To test the installation and use the simulator on the two preconfigured scenarios (i.e., Guisen-Ye and PlanetLab), we created the Python script [run_test.py](run_test.py). The script consists of three main commands:
 
  - **guisen-ye**: runs the scenario Guisen-Ye. You can play with the following parameters:
-   - -w or --workloads: sets the folder containing hourly traces (i.e., measurements taken every hour) with the percentage of computing hardware resources used on the server for each server in the simulation. Examples are available in [docs/datasets/workload](docs/datasets/workload/).
-   - -g or --grid-config: sets the microgrid configuration file. Examples are available in [docs/power_grids](docs/power_grids/).
-   - -d or --date: sets the simulation starting date in the format "dd-mm-yyyy". The date must match with a date in the [weather datasets](docs/datasets/weather/). 
-   - -tl or --timeLimit: sets the simulation time limit in second. The default value is 86,400 (i.e., one day).
-   - -o or --output: sets the output folder.
-   - --all: runs all the preconfigured test.
+   - ```-w``` or ```--workloads```: sets the folder containing hourly traces (i.e., measurements taken every hour) with the percentage of computing hardware resources used on the server for each server in the simulation. Examples are available in [docs/datasets/workload](docs/datasets/workload/).
+   - ```-g``` or ```--grid-config```: sets the microgrid configuration file. Examples are available in [docs/power_grids](docs/power_grids/).
+   - ```-d``` or ```--date```: sets the simulation starting date in the format "dd-mm-yyyy". The date must match with a date in the [weather datasets](docs/datasets/weather/). 
+   - ```-tl``` or ```--timeLimit```: sets the simulation time limit in second. The default value is 86,400 (i.e., one day).
+   - ```-o``` or ```--output```: sets the output folder.
 
  - **planet-lab**: runs the scenario PlanetLab. You can play with the same paramenters as Guisen-Ye.
 
  - **analyze**: elaborates the simulation output traces and shows the results. You can play with the following paramenters:
-   - -f or --file: sets the summary output file.
-   - -d or --dir: sets the output dir to analyze all the summary in the folder.
-   - --no-plot: disables the plot generation.
+   - ```-f``` or ```--file```: sets the summary output file.
+   - ```--no-plot```: disables the plot generation.
 
 Here is a simple code and its output to familiarize you with the commands.
 
@@ -115,57 +113,15 @@ The following image and tables show the expected output of the analyze command.
   --- | --- | --- | --- | --- 
   0 | 0 | 0 | 1 | 1.00347
 
-# Reproduce the paper case studies
-
-To reproduce the observation in the paper you can use the following commands organized by case studies as shown in the article.
-
-### *A. Electrical Policy Comparison in Different Seasons*  
-
-Figure 3.
-
-  ```
-  python run_test.py guisen-ye -w docs/datasets/workload/guisenye/1 -g docs/power_grids/grid_0.json -d 17-02-2018 -o output/
-
-  python run_test.py guisen-ye -w docs/datasets/workload/guisenye/1 -g docs/power_grids/grid_0.json -d 04-07-2018 -o output/
-  ```
-
-Figure 4.
-
-  ```
-  python run_test.py guisen-ye -w docs/datasets/workload/guisenye/1 -g docs/power_grids/grid_3.json -d 17-02-2018 -o output
-
-  python run_test.py guisen-ye -w docs/datasets/workload/guisenye/1 -g docs/power_grids/grid_3.json -d 04-07-2018 -o output
-  ```
-
-### *B. Power Microgrid Design Exploration*
-
-Table II.
-
-  ```
-  python run_test.py guisen-ye -w docs/datasets/workload/guisenye/1 -g docs/power_grids/grid_[0-11].json -d 01-04-2018 -tl 2678400 -o output
-  ```
-
-### *C. Artemis Scalability*
-
-Figure 5.
-
-  ```
-  python run_test.py planet-lab -w docs/datasets/workload/planetlab/20110303 -g docs/power_grids/grid_12.json -d 04-05-2018 -o output
-
-  python run_test.py planet-lab -w docs/datasets/workload/planetlab/20110303 -g docs/power_grids/grid_13.json -d 04-05-2018 -o output
-  ```
 
 # Publications
 
 If you use the code or the tool in your projects, we would appreciate a citation to:
 
-  ```
-  M. Tibaldi, S. Vinco, and C. Pilato, "Artemis: Co-Simulation of Power Microgrids and Energy-Aware Cloud Data Centers" in Design, Automation and Test in Europe Conference (DATE), Apr. 2026. 
-  ```
 
-  ```
-  M. Tibaldi and C. Pilato, "Amethyst: Reducing Data Center Emissions With Dynamic Autotuning and VM Management" in IEEE Computer Architecture Letters, vol. 24, no. 1, pp. 153-156, Jan.-June 2025, doi: 10.1109/LCA.2025.3566553.
-  ```
+  >M. Tibaldi, S. Vinco, and C. Pilato, "Artemis: Co-Simulation of Power Microgrids and Energy-Aware Cloud Data Centers" in Design, Automation and Test in Europe Conference (DATE), Apr. 2026. 
+
+  >M. Tibaldi and C. Pilato, "Amethyst: Reducing Data Center Emissions With Dynamic Autotuning and VM Management" in IEEE Computer Architecture Letters, vol. 24, no. 1, pp. 153-156, Jan.-June 2025, doi: 10.1109/LCA.2025.3566553.
 
 # Contacts
 

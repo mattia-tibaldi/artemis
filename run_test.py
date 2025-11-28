@@ -28,88 +28,58 @@ def run_simulation(options, traces: list[str], test_name) -> None:
     out_dir = options.arg_out if options.arg_out else PWD
     arg_limit = options.arg_limit if options.arg_limit else 60 * 60 * 24
 
-    if options.do_all:
-        dates = ['17-02-2018', '04-07-2018']
-        grids = [os.path.join(POWER_GRIDS, f) for f in os.listdir(POWER_GRIDS) if os.path.isfile(os.path.join(POWER_GRIDS, f))]
-
-        failed_tests = []
-
-        for work in traces:
-            for grid in grids:
-                for date in dates:
-                    command_line = 'java -cp target/artemis-8.5.5-with-dependencies.jar org.artemis.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
-                        test_name, work, grid, date, arg_limit, out_dir
-                    )
-                    print(command_line)
-                    rc = os.system(command_line)
-                    if rc != 0:
-                        print('WARNING: Failed to run the test. Command line: {1}'.format(command_line)) 
-                        failed_tests.append(command_line)
-        
-        if failed_tests:
-            print('ERROR: Some test fail in simulation')
-            for fail in failed_tests:
-                print(' - ', fail)
-        else:
-            print('INFO: Success.')
-
-    else:
-        if traces[0] and options.arg_grid_conf and options.arg_date:
-            command_line = 'java -cp target/artemis-8.5.5-with-dependencies.jar org.artemis.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
-                test_name, traces[0], options.arg_grid_conf, options.arg_date, arg_limit, out_dir
-            )
-            rc = os.system(command_line)
-            if rc != 0:
-                print('ERROR: Impossible to run the test. Please verify your configuration.') 
-                exit(1)
-        else:
-            print('ERROR: Wrong command line format.') 
+    if traces[0] and options.arg_grid_conf and options.arg_date:
+        command_line = 'java -cp target/artemis-8.5.5-with-dependencies.jar org.artemis.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
+            test_name, traces[0], options.arg_grid_conf, options.arg_date, arg_limit, out_dir
+        )
+        rc = os.system(command_line)
+        if rc != 0:
+            print('ERROR: Impossible to run the test. Please verify your configuration.') 
             exit(1)
+    else:
+        print('ERROR: Wrong command line format.') 
+        exit(1)
     
 
 def analyze(options) -> None:
-    if options.arg_results:
-        pass
-        # TODO
+    if options.arg_summary_file:
+        file = options.arg_summary_file
+        if os.path.isfile(file):
+            with open(file, 'r') as summary:
+                content = json.load(summary)
+                sim_metrics = content['sim-metrics']
+                sim_outputs = content['sim-outputs']
+                sim_inputs = content['sim-inputs']
+
+                day, month, year = sim_inputs['start_time'].split('-')
+                start_date = year + '-' + month + '-' + day
+
+                plt.rcParams["font.family"] = "Times New Roman"
+
+                fig, axes = plt.subplots(2)
+
+                power_table_line = analyze_power(sim_outputs['power-file'], start_date, fig, axes[0])
+                accuracy = analyze_host_histories(sim_outputs['host-history-files'], start_date, fig, axes[1])
+                total_mode_change = analyze_hosts(sim_outputs['host-file'])
+                avg_time = analyze_cloudlets(sim_outputs['cl-file'], start_date)
+
+                
+                dc_table_line = {
+                    'slav': sim_metrics['slav'],
+                    'migrations': sim_metrics['migration'],
+                    'mode_changes' : total_mode_change,
+                    'accuracy': accuracy,
+                    'avg_exec_time' : avg_time / sim_inputs['sim_limit']
+                }
+
+                print_table(power_table_line, dc_table_line)
+
+                if options.do_plot:
+                    fig.tight_layout()
+                    plt.savefig("plot.pdf", format="pdf")  
+                    plt.show()
     else:
-        if options.arg_summary_file:
-            file = options.arg_summary_file
-            if os.path.isfile(file):
-                with open(file, 'r') as summary:
-                    content = json.load(summary)
-                    sim_metrics = content['sim-metrics']
-                    sim_outputs = content['sim-outputs']
-                    sim_inputs = content['sim-inputs']
-
-                    day, month, year = sim_inputs['start_time'].split('-')
-                    start_date = year + '-' + month + '-' + day
-
-                    plt.rcParams["font.family"] = "Times New Roman"
-
-                    fig, axes = plt.subplots(2)
-
-                    power_table_line = analyze_power(sim_outputs['power-file'], start_date, fig, axes[0])
-                    accuracy = analyze_host_histories(sim_outputs['host-history-files'], start_date, fig, axes[1])
-                    total_mode_change = analyze_hosts(sim_outputs['host-file'])
-                    avg_time = analyze_cloudlets(sim_outputs['cl-file'], start_date)
-
-                    
-                    dc_table_line = {
-                        'slav': sim_metrics['slav'],
-                        'migrations': sim_metrics['migration'],
-                        'mode_changes' : total_mode_change,
-                        'accuracy': accuracy,
-                        'avg_exec_time' : avg_time / sim_inputs['sim_limit']
-                    }
-
-                    print_table(power_table_line, dc_table_line)
-
-                    if options.do_plot:
-                        fig.tight_layout()
-                        plt.savefig("plot.pdf", format="pdf")  
-                        plt.show()
-        else:
-            print('ERROR: Wrong command line format.') 
+        print('ERROR: Wrong command line format.') 
 
 def print_table(power_table_line, dc_table_line):
 
@@ -330,8 +300,6 @@ def parse_arguments(args_line: list[str]) -> argparse.Namespace:
     planet_lab_parser.add_argument('-o', '--outdir', dest='arg_out',
                         help='Specify the output directory', 
                         metavar='PATH', default=PWD)
-    planet_lab_parser.add_argument('--all', dest='do_all', action='store_true',
-                        help='Run all the integration test')
     
     guisen_parser = subparser.add_parser('guisen-ye', help='Command to get the paper results for the Guisen Ye scenario')
     guisen_parser.set_defaults(func=run_guisen_ye)
@@ -348,8 +316,6 @@ def parse_arguments(args_line: list[str]) -> argparse.Namespace:
     guisen_parser.add_argument('-o', '--outdir', dest='arg_out',
                         help='Specify the output directory', 
                         metavar='PATH', default=PWD, required=False)
-    guisen_parser.add_argument('--all', dest='do_all', action='store_true',
-                        help='Run all the integration test')
     
     analyze_parser = subparser.add_parser('analyze', help='Command to analyze a specific test')
     analyze_parser.set_defaults(func=analyze)
@@ -358,9 +324,6 @@ def parse_arguments(args_line: list[str]) -> argparse.Namespace:
                         metavar='PATH')
     analyze_parser.add_argument('--no-plot', dest='do_plot', action='store_false', 
                         help='Disable the plotting of the graph',)
-    analyze_parser.add_argument('-d', '--dir', dest='arg_results', 
-                        help='Specify the directory with all the results to compare',
-                        metavar='PATH')
     
     
     return parser.parse_args(args_line)
