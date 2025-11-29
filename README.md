@@ -16,12 +16,12 @@ He elaborated on a trap whereby two tigers would do his dirty work and soothe hi
 Having seen this play out, remorse and deep sadness overcome **Dionysus**. As **Dionysus** wept and sobbed, he emptied his goblet, pouring the wine over the Quartz as an offering, turning its color from clear to the enchanting purple hue we know and love today. For this, the ancient Hellenistic Greeks associated **Amethyst** with protection from intoxication.
 
 # Installation
-Artemis is a Java project that uses maven for build and dependency management. To build and run the project, you need JDK 17+ installed and an updated version of maven (such as 3.8.6+).
+Artemis is a Java project that uses maven for build and dependency management. To build and run the project, you need JDK 24+ installed and an updated version of maven (such as 3.8.6+).
 
 ## Requirements
 To build Artemis, you will need to satisfy the following dependencies:
  
- 1. JDK 17+
+ 1. JDK 24+
  2. Maven 3.8.6+
 
 For simplified utilization and graph generation:

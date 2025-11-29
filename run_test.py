@@ -29,7 +29,7 @@ def run_simulation(options, traces: list[str], test_name) -> None:
     arg_limit = options.arg_limit if options.arg_limit else 60 * 60 * 24
 
     if traces[0] and options.arg_grid_conf and options.arg_date:
-        command_line = 'java -cp target/artemis-8.5.5-with-dependencies.jar org.artemis.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
+        command_line = 'java -cp target/artemis-8.5.7-with-dependencies.jar org.artemis.sceneries.Runner {0} {1} {2} {3} {4} {5}'.format(
             test_name, traces[0], options.arg_grid_conf, options.arg_date, arg_limit, out_dir
         )
         rc = os.system(command_line)

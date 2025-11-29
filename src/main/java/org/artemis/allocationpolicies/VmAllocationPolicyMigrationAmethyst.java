@@ -129,36 +129,8 @@ public class VmAllocationPolicyMigrationAmethyst extends VmAllocationPolicyMigra
     public boolean isUnderloaded(final Host host) {
         Map<PowerDestination, Double> electricalPowerSolution = getCurrentPowerSolution();
         double lowPowerThreshold = getLowPowerThreshold(electricalPowerSolution);
-        boolean check = host.getPowerModel().getPower() + this.unstagedPower < lowPowerThreshold;
-        /**
-         * The cloudSimPlus simulator crash with the error:
-         * 
-         * @see 
-         * 
-         * Exception in thread "main" java.lang.UnsupportedOperationException
-         * at java.base/java.util.ImmutableCollections.uoe(ImmutableCollections.java:142)
-         * at java.base/java.util.ImmutableCollections$AbstractImmutableList.sort(ImmutableCollections.java:261)
-         * at org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract.sortByCpuUtilization(VmAllocationPolicyMigrationAbstract.java:483)
-         * at org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract.getNewVmPlacementFromUnderloadedHost(VmAllocationPolicyMigrationAbstract.java:459)
-         * at org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract.updateMigrationMapFromUnderloadedHosts(VmAllocationPolicyMigrationAbstract.java:214)
-         * at org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract.getOptimizedAllocationMap(VmAllocationPolicyMigrationAbstract.java:132)
-         * at org.cloudsimplus.datacenters.DatacenterSimple.checkIfVmMigrationsAreNeeded(DatacenterSimple.java:816)
-         * at org.cloudsimplus.datacenters.DatacenterSimple.updateCloudletProcessing(DatacenterSimple.java:793)
-         * at org.cloudsimplus.datacenters.DatacenterSimple.processVmEvents(DatacenterSimple.java:337)
-         * at org.cloudsimplus.datacenters.DatacenterSimple.processEvent(DatacenterSimple.java:243)
-         * at org.cloudsimplus.core.CloudSimEntity.run(CloudSimEntity.java:321)
-         * at org.cloudsimplus.core.CloudSim.executeRunnableEntities(CloudSim.java:493)
-         * at org.cloudsimplus.core.CloudSim.runClockTickAndProcessFutureEvents(CloudSim.java:416)
-         * at org.cloudsimplus.core.CloudSim.notifyEndOfSimulationToEntities(CloudSim.java:296)
-         * at org.cloudsimplus.core.CloudSim.finish(CloudSim.java:180)
-         * at org.cloudsimplus.core.CloudSim.start(CloudSim.java:217)
-         * at org.cloudsimplus.core.CloudSimPlus.start(CloudSimPlus.java:38)
-         * 
-         * To solve the problem you need to not use the simulator as a dependency in the {@link pom.xml} 
-         * but compile it with the correct fix. To solve the problem remove the immutable collection by
-         * creating a copy.
-         */
-        return false;
+        boolean check = (host.getPowerModel().getPower() + this.unstagedPower) < lowPowerThreshold;
+        return check;
     }
 
     /**
