@@ -16,7 +16,6 @@ import org.artemis.powergrid.PowerGrid;
 import org.cloudsimplus.allocationpolicies.VmAllocationPolicy;
 import org.cloudsimplus.vms.Vm;
 import org.cloudsimplus.vms.VmSimple;
-import org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract;
 import org.cloudsimplus.brokers.DatacenterBroker;
 import org.cloudsimplus.cloudlets.Cloudlet;
 import org.cloudsimplus.cloudlets.CloudletSimple;
@@ -130,6 +129,33 @@ public class VmAllocationPolicyMigrationAmethyst extends VmAllocationPolicyMigra
         Map<PowerDestination, Double> electricalPowerSolution = getCurrentPowerSolution();
         double lowPowerThreshold = getLowPowerThreshold(electricalPowerSolution);
         boolean check = (host.getPowerModel().getPower() + this.unstagedPower) < lowPowerThreshold;
+        /*
+        The CloudSim Plus simulator crash on:
+
+        Exception in thread "main" java.lang.UnsupportedOperationException
+        at java.base/java.util.AbstractMap.put(AbstractMap.java:213)
+        at java.base/java.util.AbstractMap.putAll(AbstractMap.java:285)
+        at org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract.updateMigrationMapFromUnderloadedHosts(VmAllocationPolicyMigrationAbstract.java:224)
+        at org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract.getOptimizedAllocationMap(VmAllocationPolicyMigrationAbstract.java:137)
+        at org.cloudsimplus.datacenters.DatacenterSimple.checkIfVmMigrationsAreNeeded(DatacenterSimple.java:810)
+        at org.cloudsimplus.datacenters.DatacenterSimple.updateCloudletProcessing(DatacenterSimple.java:787)
+        at org.cloudsimplus.datacenters.DatacenterSimple.processVmEvents(DatacenterSimple.java:335)
+        at org.cloudsimplus.datacenters.DatacenterSimple.processEvent(DatacenterSimple.java:239)
+        at org.cloudsimplus.core.CloudSimEntity.run(CloudSimEntity.java:321)
+        at org.cloudsimplus.core.CloudSim.executeRunnableEntities(CloudSim.java:489)
+        at org.cloudsimplus.core.CloudSim.runClockTickAndProcessFutureEvents(CloudSim.java:415)
+        at org.cloudsimplus.core.CloudSim.processEvents(CloudSim.java:241)
+        at org.cloudsimplus.core.CloudSim.start(CloudSim.java:212)
+        at org.cloudsimplus.core.CloudSimPlus.start(CloudSimPlus.java:38)
+        at org.artemis.sceneries.GuisenYe.<init>(GuisenYe.java:86)
+        at org.artemis.sceneries.Runner.main(Runner.java:91) 
+
+        In case the simulator find a situation with no overloaded host but only underloaded ones.
+
+        To solve the problem, we create a local copy of the class VmAllocationPolicyMigrationAbstract and we modify the line 412:
+        "return Collections.emptyMap();" -> "return new HashMap<>();"
+        and we comment the line 496 that seams create a infinite loop when underloaded host are considered.
+        */
         return check;
     }
 
