@@ -1,0 +1,5 @@
+* text=auto eol=lf
+mvnw    text eol=lf
+*.java  text eol=lf
+*.{cmd,[cC][mM][dD]} text eol=crlf
+*.{bat,[bB][aA][tT]} text eol=crlf
