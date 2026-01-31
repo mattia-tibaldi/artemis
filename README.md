@@ -3,7 +3,7 @@ Artemis: Co-Simulation of Power Microgrids and Energy-Aware Cloud Data Centers
 
 ## Description
 
-The growing demand for power to support new cloud services raises the question of how to power future data center infrastructures. A power microgrid and cloud simulator that can act as a unified digital twin of these new infrastructures is crucial for studying emerging scenarios. In this repository, we propose Artemis, a power microgrid and cloud data center co-simulation environment. Artemis extends the combination of the [CloudSim Plus](https://github.com/cloudsimplus/cloudsimplus) simulator and the [Amethyst](TODO) virtual machine allocation and migration policy with a generalized power microgrid model. Ultimately, Artemis allows for the study of modular power microgrids with custom electrical policies and returns performance metrics and visual graphs of the data center status under observation.
+The growing demand for power to support new cloud services raises the question of how to power future data center infrastructures. A power microgrid and cloud simulator that can act as a unified digital twin of these new infrastructures is crucial for studying emerging scenarios. In this repository, we propose Artemis, a power microgrid and cloud data center co-simulation environment. Artemis extends the combination of the [CloudSim Plus](https://github.com/cloudsimplus/cloudsimplus) simulator and the Amethyst virtual machine allocation and migration policy with a generalized power microgrid model. Ultimately, Artemis allows for the study of modular power microgrids with custom electrical policies and returns performance metrics and visual graphs of the data center status under observation.
 
 ## Curiosity
 
